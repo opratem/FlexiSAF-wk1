@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexiSAF Internship - Week 1 Deliverable</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <header>
+        <h1>FlexiSAF Frontend Internship</h1>
+        <p class="subtitle">Week 1: Advanced JavaScript Array Methods Dashboard</p>
+    </header>
+
+    <main>
+        <section class="control-panel">
+            <h3>Interactive ES6 Methods</h3>
+            <div class="button-grid">
+                <button id="btn-map" class="btn">Map: Add Bonus Points (+10)</button>
+                <button id="btn-filter" class="btn">Filter: High Scorers (>= 85)</button>
+                <button id="btn-reduce" class="btn">Reduce: Calculate Total Class Score</button>
+                <button id="btn-splice" class="btn btn-danger">Splice: Remove Last Intern</button>
+                <button id="btn-reset" class="btn btn-secondary">Reset Data</button>
+            </div>
+        </section>
+
+        <section class="display-section">
+            <div class="card">
+                <h3>Current Dataset Status</h3>
+                <div id="stats-box" class="stats-box">Total Score: N/A</div>
+                <ul id="data-list" class="data-list">
+                </ul>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
