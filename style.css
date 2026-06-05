@@ -1,105 +1,176 @@
+/* ==========================================
+   RESET & GLOBAL VARIABLES (Box Model Initialization)
+   ========================================== */
+*, *::before, *::after {
+    box-sizing: border-box; /* Implements border-box globally */
+    margin: 0;
+    padding: 0;
+}
+
 :root {
-    --bg-color: #f4f6f9;
-    --card-bg: #ffffff;
-    --primary-color: #4f46e5;
-    --secondary-color: #4b5563;
-    --danger-color: #dc2626;
-    --text-color: #1f2937;
-    --border-radius: 12px;
+    /* Using semantic names for color variables */
+    --bg-main: #f0f4f8;
+    --bg-card: #ffffff;
+    --color-primary: #3b82f6;
+    --color-success: #10b981;
+    --color-danger: #ef4444;
+    --color-text-dark: #1e293b;
+    --color-text-muted: #64748b;
+
+    /* Font stacks */
+    --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ==========================================
+   TEXT & FONT PROPERTIES & SIZING (px vs em vs rem)
+   ========================================== */
+html {
+    font-size: 16px; /* Defines root unit: 1rem = 16px */
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    margin: 0;
-    padding: 2rem;
-    display: flex;
-    justify-content: center;
+    font-family: var(--font-primary);
+    background-color: var(--bg-main);
+    color: var(--color-text-dark);
+    line-height: 1.5;
+    padding: 2rem; /* 32px padding around view */
 }
 
-.dashboard-container {
-    width: 100%;
-    max-width: 900px;
-}
-
-header {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
-header h1 {
-    margin: 0;
-    color: var(--primary-color);
+h1 {
+    font-size: 1.75rem; /* Scaled via rem for typography hierarchy */
+    font-weight: 700;
+    letter-spacing: -0.025em; /* em adjusts spacing relative to current font size */
 }
 
 .subtitle {
-    color: var(--secondary-color);
-    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
 }
 
-main {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-}
-
-@media (max-width: 768px) {
-    main {
-        grid-template-columns: 1fr;
-    }
-}
-
-.control-panel, .card {
-    background: var(--card-bg);
-    padding: 1.5rem;
-    border-radius: var(--border-radius);
+/* ==========================================
+   IMAGES IN CSS
+   ========================================== */
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%; /* Perfect circle aspect */
+    object-fit: cover; /* Prevents stretching or distortion */
+    border: 3px solid white;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
-.button-grid {
+/* ==========================================
+   LAYOUT WITH FLEXBOX & SELECTORS
+   ========================================== */
+.dashboard-container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto; /* Centering block container */
+}
+
+.main-header {
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Flexbox parent for user profile card alignment */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem; /* modern gap spacing */
+}
+
+/* Master layout switcher: Defaults to stack layout for mobile */
+.dashboard-layout {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.5rem;
 }
 
-.btn {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 0.75rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: background 0.2s;
+.card {
+    background: var(--bg-card);
+    border-radius: 1rem;
+    padding: 2rem; /* Demonstrating Box Model Padding */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
+
+.card-title {
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--bg-main);
+    padding-bottom: 0.5rem;
+}
+
+/* Flexbox implementation for actions block */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Button UI Components */
+.btn {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* CSS Attribute selectors or combined classes */
+.btn-primary { background-color: var(--color-primary); color: #fff; }
+.btn-secondary { background-color: var(--color-text-muted); color: #fff; }
+.btn-danger { background-color: var(--color-danger); color: #fff; }
 
 .btn:hover {
-    opacity: 0.9;
+    transform: translateY(-1px);
+    filter: brightness(95%);
 }
 
-.btn-secondary { background-color: var(--secondary-color); }
-.btn-danger { background-color: var(--danger-color); }
-
 .stats-box {
-    background: #e0e7ff;
-    color: var(--primary-color);
-    padding: 0.75rem;
-    border-radius: 6px;
-    font-weight: bold;
-    margin-bottom: 1rem;
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: var(--color-primary);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
     text-align: center;
+    margin-bottom: 1.5rem;
 }
 
 .data-list {
     list-style: none;
-    padding: 0;
-    margin: 0;
 }
 
+/* Complex child combinations showing clean structural layout */
 .data-list li {
-    padding: 0.75rem;
-    border-bottom: 1px solid #e5e7eb;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid var(--bg-main);
+}
+
+.data-list li:last-child {
+    border-bottom: none; /* Psuedo-selector demo */
+}
+
+/* ==========================================
+   RESPONSIVENESS (Media Queries)
+   ========================================== */
+@media (min-width: 768px) {
+    /* When viewport hits tablet and above, morph layout smoothly to a 2-column dashboard */
+    .dashboard-layout {
+        flex-direction: row;
+    }
+
+    .card {
+        flex: 1; /* Both dashboard sections scale evenly horizontally */
+    }
 }
